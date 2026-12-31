@@ -1,0 +1,31 @@
+/* Shared groups follow the selected Ember or Paper palette. */
+.accountGate{grid-row:1/-1;display:flex;overflow:auto;padding:clamp(18px,5vw,48px);text-align:center}
+.accountGate>div{width:min(100%,370px);margin:auto}
+.accountGate img{display:block;width:min(78%,250px);height:auto;margin:0 auto 12px}
+.accountGate h1{justify-content:center;width:fit-content;margin-inline:auto;font:700 40px/1.3 var(--hand);color:var(--accent);margin:0 auto 20px;letter-spacing:-2px}
+.accountGate>div>small{font-size:16px;margin:24px 0 0}
+.accountGate .vLink{font-size:14px;font-weight:500;color:var(--muted)}
+.accountGate p,.accountGate small,.accountNote small,.accountHand small,.accountDialog small{display:block;margin:10px 0 16px;color:var(--muted);line-height:1.5}
+.accountGate .googleLogin,.accountNote .googleLogin{display:block;margin:14px auto 6px;width:min(100%,320px);background:white;color:#1f1f1f;border:1px solid #747775;font:600 16px var(--plain);border-radius:8px;min-height:50px}
+.accountGate .googleLogin:hover,.accountNote .googleLogin:hover{background:#eee}
+.accountError:empty{display:none}
+.accountError:not(:empty){color:var(--rust);font-weight:600}
+.accountTools{min-width:0;display:flex;align-items:center}
+.accountTools button{padding-inline:8px;font-size:14px}
+.accountTools .refreshGroups{white-space:nowrap;color:var(--accent)}
+.accountTools .signedName{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:clamp(66px,21vw,180px);border:1px dashed var(--rule)}
+.accountDialog label{display:grid;gap:8px}
+.accountDialog input{width:100%;min-width:0;font-size:16px}
+.accountDialog .memberLine{display:flex;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--rule);overflow-wrap:anywhere;min-height:52px}
+.accountDialog .memberLine button{color:var(--rust)}
+.accountHand,.accountProfile{max-width:660px;margin-inline:auto}
+.accountHand .map{display:flex;flex-direction:column;width:100%;height:clamp(240px,33dvh,360px);position:relative;border:1px solid var(--rule);border-radius:var(--curve)}
+.accountHand>.groupTag{display:flex;align-items:center;gap:6px}
+.accountHand .geoState{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+.accountHand article,.accountProfile article,.accountNote{margin:12px 0 22px;overflow-wrap:anywhere}
+.accountHand .primary,.accountDialog .primary{width:100%;margin-block:12px}
+.accountHand .check{display:flex;align-items:center;gap:12px;min-height:48px}
+.accountHand .deleteFavor{color:var(--rust)}
+.joinGroup,.inviteGroup{display:block;margin-block:12px}
+[aria-busy=true] button{cursor:progress}
+@media(max-height:500px){.accountGate img{display:none}}

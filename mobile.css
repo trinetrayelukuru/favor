@@ -1,0 +1,75 @@
+/* Phone controls share the paper, ink and focus treatment of the notebook. */
+.taskSections{display:flex;align-items:center;gap:4px;border:1px solid #9ca99e;border-radius:var(--curve);padding:3px;max-width:460px;margin:0 0 20px}
+.taskSections button,.groupLocation,.shareSwitch,.memberPositions li,.decision{display:flex;align-items:center;gap:8px}
+.taskSections button{flex:1;justify-content:center;min-width:0;padding:8px}
+.taskSections button[aria-pressed=true]{background:var(--mint);color:var(--accent)}
+.taskSections span{font-size:13px}
+.alertBell{position:relative;min-width:44px;padding:8px;color:var(--accent)}
+.alertBell span{position:absolute;right:0;top:0;display:grid;place-items:center;min-width:19px;height:19px;background:var(--rust);color:white;font-size:12px;border-radius:18px}
+.groupLocation{font-size:14px;width:100%;padding:6px 9px;background:var(--faint);margin:10px 0 0;justify-content:space-between;color:var(--accent);text-align:left}
+.groupLocation[data-on=true]{background:var(--mint)}
+.groupLocation span{flex:1}
+.groupLocation b{font-weight:500;font-size:12px}
+.groupRoster .primary{margin-top:12px}
+.groupTitle{font:600 18px/1.5 var(--hand);display:block}
+.shareSwitch{width:100%;margin:14px 0 8px;justify-content:space-between;background:var(--faint);padding:11px 12px;text-align:left}
+.shareSwitch b{background:var(--paper);border:1px solid currentColor;padding:5px 12px;border-radius:16px;font-size:14px}
+.shareSwitch[aria-checked=true]{background:var(--mint);color:var(--accent)}
+.shareSwitch[aria-checked=true] b{background:var(--accent);color:var(--paper)}
+.phoneDialog ul{padding:0;list-style:none;margin:6px 0 14px}
+.phoneDialog li,.phoneBlock{border-bottom:1px dashed #a4ac9f}
+.phoneDialog li{padding:10px 0}
+.phoneDialog .activityRow{display:block;text-align:left;width:100%;padding:5px}
+.phoneDialog .activityRow small{margin-top:4px}
+.memberPositions li{gap:12px}
+.memberPositions button{margin-left:auto;min-width:52px}
+.memberPreview .geoControls button{width:44px;min-height:44px;height:44px}
+.memberPreview .geoControls{grid-template-columns:auto}
+.memberPreview .map{display:flex;flex-direction:column;height:clamp(224px,42dvh,360px);position:relative;overflow:hidden}
+.phoneBlock{padding:0 0 16px}
+.phoneBlock button{margin:10px 0 0;width:100%}
+.phoneBlock small{margin:9px 0 0}
+.phoneBlock .sensorStatus{margin:6px 0;font-size:15px}
+.phoneDialog h3{margin-top:16px}
+.updateDialog .dialogtop+.phoneBlock h3{margin-top:0}
+.phoneBlock small{line-height:1.5}
+.phoneBlock .toggleAlerts{font-size:15px}
+.toggleAlerts[aria-pressed=true]{background:var(--brush)}
+.profileDevice{margin-right:10px}
+.decision{padding-top:6px;flex-wrap:wrap}
+.decision button{flex:1;min-width:110px;padding-inline:4px}
+button.danger,button.danger:hover{background:var(--rust);color:white}
+button.deleteFavor,.moreActions button.deleteFavor{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+article>.deleteFavor{display:block;margin:14px 0 0;border:1px dashed #b68670;width:100%}
+.locBar .useGPS{display:grid;place-items:center;flex:none;width:44px;height:44px;background:var(--brush);color:var(--accent);padding:0}
+.locBar .useGPS svg{height:19px;width:19px}
+.locBar .useGPS{font-size:11px;line-height:1;align-content:center;gap:2px}
+.locBar .deviceHere{background:var(--brush);color:var(--accent);font-size:14px}
+.locBar{gap:7px}
+.locBar .location{flex:1;justify-content:flex-end}
+.locBar select,.locBar button.searchpin{min-height:44px}
+@media(max-width:440px){
+ .headTools{gap:2px}.identity{display:none}
+ .locBar .location>svg{display:none}
+ .locBar .location select{max-width:100%}
+ .taskSections{margin-bottom:15px}
+}
+@media(max-width:370px){
+ .brand{gap:0}.brand img{width:29px}.signature{width:60px}
+ .privacyQuick{padding-inline:4px;font-size:12px}
+ .alertBell{padding:5px}
+ .groupLocation{font-size:13px}
+}
+@media(max-height:700px){
+ .groupRoster p{display:none}
+ .groupRoster .groupLocation{margin-top:3px}
+ .groupRoster .primary{margin-top:6px}
+ .groupRoster small{margin-top:2px}
+ .groupRoster{padding-bottom:7px}
+ .groupRoom{gap:9px}
+}
+@media(max-height:540px){
+ .locBar{margin:0;padding-block:0}
+ .locBar .deviceHere{font-size:13px;padding:4px}
+ .taskSections{margin-bottom:12px}
+}

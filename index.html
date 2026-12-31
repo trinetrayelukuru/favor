@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<title>Favor · World map</title>
+<link rel="manifest" href="./loop.webmanifest?v=glass-1">
+<link rel="icon" href="./ember.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0d12">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+/* The first paint is self-contained, even on a slow connection. */
+html[data-theme=paper] #launch{--paper:#faf9f2;--ink:#172c28;--accent:#155641;--muted:#43514f}
+html[data-theme=ember] #launch{--paper:#0c0c18;--ink:#f9e3cc;--accent:#ffa45b;--muted:#e2b997}
+#launch{
+ --page:var(--paper,#0b0d12);--tint:var(--accent,#22d3ee);
+ position:fixed;inset:0;z-index:1000;display:grid;place-items:center;text-align:center;
+ background:var(--page);color:var(--ink,#e6e8eb);overflow:auto;
+ font:500 16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif
+}
+#launch::before,.accountGate::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 380px 320px at 50% 42%,color-mix(in srgb,var(--accent,#22d3ee) 9%,transparent),transparent),
+ radial-gradient(ellipse 340px 320px at 76% 54%,color-mix(in srgb,var(--iris,#a7a9ff) 7%,transparent),transparent)
+}
+#launch>div{position:relative;padding:16px}
+#favorScene{display:block;margin:0 auto;width:min(83vw,344px,57vh);height:auto;max-width:100%;overflow:visible}
+#launchName{display:block;font-size:48px;line-height:1.12;font-weight:780;letter-spacing:-.065em;margin:12px auto 0}
+#launchStatus{min-height:24px;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--muted,#b9c6d7)}
+#launchStatus svg{color:var(--tint);flex:none}
+#launch a{display:inline-block;margin-top:8px;color:var(--tint);line-height:44px}
+#launch a[hidden]{display:none}
+#launch a:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+@media(max-height:500px){#launchName{font-size:36px;margin-top:0}#launchStatus{margin-top:8px}}
+</style>
+<body>
+<div id="launch">
+ <div>
+  <svg id="favorScene" viewBox="0 0 344 218" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="sea" x2="1" y2="1"><stop stop-color="#263b5b"/><stop offset="1" stop-color="#182339"/></linearGradient>
+  <linearGradient id="pinGloss" x1=".2" x2=".65" y2="1"><stop stop-color="#fff" stop-opacity=".4"/><stop offset=".52" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#092342" stop-opacity=".18"/></linearGradient>
+  <path id="land" d="M14 180 44 95 119 69 222 96 302 71 331 160 236 199 121 164Z"/>
+  <path id="pinCut" d="M172 139C159 126 126 99 126 73a46 46 0 1 1 92 0c0 26-33 53-46 66Z"/>
+  <clipPath id="coast"><use href="#land"/></clipPath>
+ </defs>
+ <g stroke-width="1.5">
+  <circle cx="172" cy="79" r="63" stroke="var(--accent,#22d3ee)" opacity=".19" stroke-dasharray="1 6"/>
+  <path stroke="var(--iris,#a7a9ff)" d="M82 45h10m-5-5v10M251 78h8m-4-4v8M275 189h9m-4.5-4.5v9"/>
+  <path stroke="var(--accent,#22d3ee)" d="M31 75h8m-4-4v8M312 47h10m-5-5v10M64 195h8m-4-4v8"/>
+ </g>
+ <g id="foldedMap">
+  <use href="#land" y="6" fill="#101a2a" stroke="#182235" stroke-width="3"/>
+  <use href="#land" fill="url(#sea)"/>
+  <g clip-path="url(#coast)">
+   <path d="m26 147 7-30 42-19-3 31zM232 96l62-24 21 27-38 16-18-9-24 7zM147 154l65 17 2 27-78-19Z" fill="#216059"/>
+   <path d="M227 75c36 29 4 62 36 71s34 3 83-7" stroke="#287394" stroke-width="14"/>
+   <g stroke="#8398bc" opacity=".43" stroke-width="1.6">
+    <path d="M9 170l88-35 5-65m-9 111 4-46 23 6 32-13-1-61M36 91l84 22 27-11 84 23 73-29M34 117l82-32m-88 72 72-28m-43 38 7-61m67 51 3-61m41 81 2-40m31 57-5-77 21-10 90 26m-33 58-17-83 51-20m-85 101-16-32m93 24-26-125M74 169l7-90M5 138l115 30"/>
+    <path d="m90 69 13 29m60 46 65 17 93-40M152 158l76 21 86-34m-13-23 46-18M153 68l54 17 7 63"/>
+   </g>
+   <path d="m-3 128 122-32 107 35 99-44M38 180l82-48 107 35 111-48" stroke="#8ea9cd" opacity=".68" stroke-width="4"/>
+   <path d="M119 69l2 95 115 35-14-103z" fill="#091227" opacity=".32"/>
+   <path d="M119 69l2 95m101-68 14 103" stroke="#cfdef5" stroke-width="2" opacity=".45"/>
+  </g>
+  <use href="#land" stroke="#687f9f" stroke-width="1.6"/>
+  <path d="M72 143c18 15 31-30 52-12s30 20 48 8c16-11 28-2 38 6s31 12 37 0c8-17-28-19-24 1s53 10 59-34" stroke="#12182b" stroke-width="6"/>
+  <path d="M72 143c18 15 31-30 52-12s30 20 48 8c16-11 28-2 38 6s31 12 37 0c8-17-28-19-24 1s53 10 59-34" stroke="#f2f6ff" stroke-width="2.6" stroke-dasharray="3 7"/>
+  <ellipse cx="172" cy="139" rx="17" ry="6" fill="var(--accent,#22d3ee)" opacity=".3"/>
+  <ellipse cx="172" cy="139" rx="9" ry="3" fill="var(--accent,#22d3ee)"/>
+  <circle cx="72" cy="143" r="7" fill="#aeb2ff" stroke="#15192b" stroke-width="3"/>
+  <circle cx="282" cy="112" r="6" fill="#ff8294" stroke="#15192b" stroke-width="3"/>
+ </g>
+ <g id="friendGlyph" stroke="#10192c" stroke-width="3.2">
+  <path d="M74 132c-29-19-30-34-19-45 21-20 54 9 19 45Z" fill="#b6baff"/>
+  <path d="M63 104q8 13 18 0M66 96v2m12-2v2"/>
+ </g>
+ <g id="heroMarker">
+  <use href="#pinCut" y="4" fill="#0d1521" stroke="#101728" stroke-width="6"/>
+  <use href="#pinCut" fill="var(--accent,#22d3ee)" stroke="#e2f7ff" stroke-opacity=".48" stroke-width="1.5"/>
+  <use href="#pinCut" fill="url(#pinGloss)"/>
+  <path d="m152 73 14 14 27-30" stroke="var(--paper,#0b0d12)" stroke-width="11"/>
+ </g>
+ <path id="giftHeart" d="M278 85q-32-18-19-30 7-6 15 1 4-11 14-7 15 8-10 36Z" fill="#ff8598" stroke="#15182e" stroke-width="3"/>
+</svg>
+  <b id="launchName">favor</b>
+  <div id="launchStatus" role="status" aria-atomic="true">
+   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="9" opacity=".22"/><path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round"/></svg>
+   <span>Opening Favor…</span>
+  </div>
+  <a hidden href="./index.html?build=glass-1">Reload Favor</a>
+  <noscript>Enable JavaScript to open Favor.</noscript>
+ </div>
+</div>
+<main id="app"></main>
+<script>
+/* First paint. Hand the scene to the sign-in screen or remove it the moment
+   the application renders. Never wait for a timer or the map provider. */
+;(()=>{
+ const opening=document.getElementById('launch'),app=document.getElementById('app')
+ const status=opening.querySelector('#launchStatus span')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let quiet=motion.matches
+ try{
+  const theme=localStorage.getItem('favor.appearance.v1')
+  if(theme==='paper'||theme==='ember')document.documentElement.dataset.theme=theme
+  quiet ||= !!JSON.parse(localStorage.getItem('favor.look.1'))?.reduce
+ }catch{}
+ const slow=setTimeout(()=>{status.textContent='Still connecting…'},5000)
+ const retry=setTimeout(()=>{opening.querySelector('a').hidden=false},12000)
+ const observe=new MutationObserver(()=>{
+  if(!app.hasChildNodes())return
+  observe.disconnect()
+  clearTimeout(slow)
+  clearTimeout(retry)
+  motion.removeEventListener?.('change',stop)
+  opening.remove()
+ })
+ observe.observe(app,{childList:true})
+ if(quiet||!opening.animate)return
+ // React Bits Animated Content entrance and Status Mark arc, adapted for an
+ // unknown wait. Limit the arc to under five seconds, then leave static text.
+ const reveal=(selector,dy,duration,delay)=>{
+  const el=opening.querySelector(selector)
+  el.animate({translate:['0 '+dy+'px','0 0'],opacity:[.5,1]},
+    {duration,delay,easing:'cubic-bezier(.18,.9,.26,1.12)',fill:'backwards'})
+ }
+ reveal('#foldedMap',8,350,0)
+ reveal('#friendGlyph',-8,320,55)
+ reveal('#giftHeart',8,340,105)
+ reveal('#heroMarker',-14,420,20)
+ opening.querySelector('#launchStatus svg').animate({transform:['rotate(0deg)','rotate(360deg)']},
+   {duration:930,iterations:5})
+ function stop(){
+  if(motion.matches)opening.getAnimations({subtree:true}).forEach(a=>a.cancel())
+ }
+ motion.addEventListener?.('change',stop,{once:true})
+})()
+</script>
+<link rel="stylesheet" href="paper.css?v=glass-1">
+<script src="config/assets.js?v=glass-1"></script>
+<script src="appearance.js?v=glass-1"></script>
+<link rel="stylesheet" href="atlas.css?v=glass-1">
+<link rel="stylesheet" href="groups.css?v=glass-1">
+<link rel="stylesheet" href="mobile.css?v=glass-1">
+<link rel="stylesheet" href="ember.css?v=glass-1">
+<link rel="stylesheet" href="account.css?v=glass-1">
+<link rel="stylesheet" href="mobile-shell.css?v=glass-1">
+<link rel="stylesheet" href="surfaces.css?v=glass-1">
+<script src="settings.js?v=glass-1"></script>
+<script src="live-map.js?v=glass-1"></script>
+<script src="fold-send.js?v=glass-1"></script>
+<script src="account.js?v=glass-1"></script>
+<script src="mobile.js?v=glass-1"></script>
+<script src="groups.js?v=glass-1"></script>
+<script src="paper.js?v=glass-1"></script>
+<script src="bits.js?v=glass-1"></script>
+<script src="vault.js?v=glass-1"></script>
+<script src="explore.js?v=glass-1"></script>
+<script src="model.js?v=glass-1"></script><script src="world.js?v=glass-1"></script><script src="locations.js?v=glass-1"></script><script>
+if (typeof localMatch === 'function' && typeof inArea === 'function' &&
+    typeof pickLocation === 'function' && typeof places !== 'undefined' &&
+    window.FavorWorld) {
+ const script=document.createElement('script')
+ script.src='app.js?v=glass-1'
+ script.onerror=()=>document.querySelector('#app').textContent='Favor files unavailable. Reload this tab.'
+ document.body.append(script)
+} else {
+ document.querySelector('#app').innerHTML='<p>Favor files are out of date. <a href="./index.html?build=glass-1">Reload Favor</a></p>'
+}
+</script></body></html>

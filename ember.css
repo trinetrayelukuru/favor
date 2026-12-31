@@ -1,0 +1,104 @@
+/* Shared phone additions. Keep Paper available without overriding a saved choice. */
+.phonePrefs{border-block-start:1px dashed var(--rule);padding-block:18px}
+.themeChoices{display:flex;gap:10px;max-width:460px}
+.themeChoice{display:flex;align-items:center;justify-content:center;flex:1;min-height:48px;gap:8px;border:1px solid var(--muted)}
+.themeChoice i{width:21px;height:21px;border-radius:46% 51% 43% 52%;background:#090a19;border:2px solid #ffac69;rotate:-14deg}
+.themeChoice[data-theme-choice=paper] i{background:#fffdf5;border-color:#6ca78e}
+.themeChoice[aria-pressed=true]{border-color:var(--accent)}
+.themeChoice[aria-pressed=true]:after{content:"✓";font-size:16px}
+.installFavor{margin-top:8px}
+.walkLink{display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:46px;margin:5px 0;padding:8px 12px;font-size:14px;font-weight:600;line-height:1.35;text-decoration:none;color:var(--accent);border:1px dashed var(--accent);border-radius:var(--curve)}
+.moreActions .walkLink,.sheetBody>.walkLink{flex-basis:100%;width:100%}
+.walkLink:hover{background:var(--brush)}
+button:focus-visible,.walkLink:focus-visible{scroll-margin:6px}
+
+/* Ember. Warm chalk for readable copy, orange ink for drawings and active items. */
+:root[data-theme=ember]{
+ color-scheme:dark;
+ --paper:#090a19;--sheet:#121220;--ink:#ffdfbd;--muted:#c69e86;
+ --accent:#ffa65d;--pen:#af7451;--rule:#4b3640;--outline:#926348;
+ --rust:#ff9583;--mint:#3b241f;--faint:#191622;--brush:#2a1c23;--peach:#42232b;--lilac:#302437;
+ --hand:"Segoe Print","Chalkboard SE","Bradley Hand","Comic Sans MS",cursive
+}
+[data-theme=ember] *{scrollbar-color:#985f40 transparent}
+[data-theme=ember] ::selection{color:var(--paper);background:#ffc489}
+[data-theme=ember] body :is(button,a,input,select,summary,[tabindex="0"]):focus-visible{
+ outline-color:#ffd68b;box-shadow:0 0 0 3px var(--paper)
+}
+[data-theme=ember] .command:focus-within{outline-color:#ffd68b}
+[data-theme=ember] :is(h1,h2,h3,.brand,.typeArt,.trail,.command>svg,.bookmarks,.alertBell,.geoControls,.zoomBar,.sheetClose,.dialogtop button,.vHead>button,.groupTitle,.groupEntry strong){color:var(--accent)}
+[data-theme=ember] .brand{gap:6px}
+[data-theme=ember] .brand img{rotate:-7deg}
+[data-theme=ember] :is(.command,.secondary,.handoverLink,.searchpin,.layerOption,.vBtns>button:not(.primary),.modePicker [role=group],.taskSections,.steps b,input:not([type=checkbox]),select){border-color:var(--outline)}
+[data-theme=ember] :is(.command,.taskSections,.modePicker [role=group]){border-width:1px}
+[data-theme=ember] input::placeholder{color:var(--muted)}
+[data-theme=ember] :is(.portrait,.avatar,.vAvatar,.tile,.taskGlyph){color:var(--accent);border-color:var(--outline)}
+[data-theme=ember] :is(.portrait.t0,.t3){--tone:#392626}
+[data-theme=ember] :is(.t2,.mine){--tone:var(--lilac)}
+[data-theme=ember] :is(.tile,.taskGlyph){border:1px solid currentColor;background:transparent}
+[data-theme=ember] :is(.urgent,.urgentCard) :is(.tile,.taskGlyph){color:var(--rust)}
+[data-theme=ember] :is(.tile.t2,.taskRow.mine .taskGlyph){color:#dfb6d2}
+[data-theme=ember] :is(.t3.tile,.t3.taskGlyph){color:#ffcc77}
+[data-theme=ember] .pointed{outline-color:var(--accent)}
+[data-theme=ember] :is(#profiles,#hits){box-shadow:none}
+[data-theme=ember] button:is(.primary,.newTask,.hotAction){
+ background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:700
+}
+[data-theme=ember] button:is(.primary,.newTask,.hotAction):is(:active,:hover){background:#ffc183;color:var(--paper)}
+[data-theme=ember] button:is(.danger,.danger:hover),[data-theme=ember] :is(.alertBell span,.tripBtn b,.taskMarker.urgent:after){background:var(--rust);color:var(--paper)}
+[data-theme=ember] section>aside:not(:empty){color:var(--ink);border:1px dashed var(--outline);background:var(--brush)}
+[data-theme=ember] section>aside.error{color:var(--rust);background:var(--peach)}
+[data-theme=ember] dialog{border-color:var(--outline);background:var(--sheet)}
+[data-theme=ember] dialog::backdrop{background:#03030ccb}
+[data-theme=ember] .vStats .vScore,[data-theme=ember] .bento .score{background:transparent;color:var(--accent);border:1.5px solid var(--accent);rotate:-2deg}
+[data-theme=ember] :is(.score small,.vScore small){color:var(--ink)}
+[data-theme=ember] .steps [aria-current=step] b{color:var(--paper)}
+[data-theme=ember] :is(.sample,.vSample){background:var(--brush);border:1px dashed var(--outline)}
+[data-theme=ember] :is(.card,.taskRow,.vStats+article,.vProfile>div:nth-child(2)>article,.vTask,.contact,.sharing,.notice,.compose footer,.compose>div+div,.vStage,.steps li+li:before,.groupEntry,.groupRoster,.fixedAudience,.phoneDialog li,.phoneBlock){border-color:var(--rule)}
+[data-theme=ember] [data-spotlight]:not(.vScore):hover{background-image:radial-gradient(145px circle at var(--spot-x) var(--spot-y),rgba(255,147,69,calc(.11 * var(--spot-power,0))),transparent)}
+[data-theme=ember] nav{border-top:1px solid var(--rule)}
+[data-theme=ember] nav button{color:#d09b75}
+[data-theme=ember] nav button.active{color:#ffb472}
+[data-theme=ember] nav .active:before{background:none}
+[data-theme=ember] nav .active:after{width:36px;border-color:var(--accent)}
+[data-theme=ember] nav button span{border-color:var(--accent);color:var(--accent);background:none;border-radius:49% 45% 47% 43%}
+[data-theme=ember] nav button.active span{background:var(--accent);color:var(--paper)}
+[data-theme=ember] nav svg{stroke-width:1.55}
+[data-theme=ember] .grip i{background:var(--pen)}
+[data-theme=ember] .locBar svg{color:var(--accent)}
+[data-theme=ember] :is(.geoCredit,.filters button,.mapModes button){color:var(--muted)}
+[data-theme=ember] :is(.filters,.mapModes) button[aria-pressed=true]{color:#ffc68c}
+[data-theme=ember] :is(.filters,.mapModes) button[aria-pressed=true]:before{background:var(--mint);border:1px solid var(--pen)}
+[data-theme=ember] :is(.map,.geoFrame){background:#171827;border-color:var(--rule)}
+[data-theme=ember] .geoLayer{background:linear-gradient(#d1a08312 1px,transparent 1px),linear-gradient(90deg,#d1a08312 1px,transparent 1px);background-size:26px 26px}
+[data-theme=ember] :is(.geoControls button,.zoomBar button,.mapSource,.mapModes,.legend,.mapReadout){color:var(--accent);background:var(--sheet);border-color:var(--outline);box-shadow:none}
+[data-theme=ember] .geoControls button:nth-child(2){background:var(--brush)}
+[data-theme=ember] :is(.geoControls button,.zoomBar button):is(:hover,:active){background:var(--mint)}
+[data-theme=ember] .mapSource:before{background:#ffd38d}
+[data-theme=ember] .mapSource[data-issue=true]:before{background:var(--rust)}
+[data-theme=ember] .youDot{background:#fff3db;border:2px solid var(--paper);box-shadow:0 0 0 2px var(--accent),0 0 0 9px #ffa65d29}
+[data-theme=ember] .targetPin{background:var(--accent);border-color:var(--paper);box-shadow:0 0 0 1px #ffe8ca}
+[data-theme=ember] .taskMarker{background:var(--accent);color:var(--paper);border-color:var(--paper);box-shadow:0 0 0 1.5px currentColor,0 0 0 3px var(--accent)}
+[data-theme=ember] .taskMarker.urgent{--accent:var(--rust)}
+[data-theme=ember] .taskMarker.mine{--accent:#d7b5e1}
+[data-theme=ember] .taskMarker.urgent:after{outline:2px solid var(--paper)}
+[data-theme=ember] :is(.legend span:first-child:before,.tripOverlay circle){background:var(--accent);fill:var(--paper);stroke:var(--accent)}
+[data-theme=ember] .legend span:nth-child(2):before{background:var(--rust)}
+[data-theme=ember] .legend span:last-child:before{background:#d7b5e1}
+[data-theme=ember] .tripOverlay polyline{stroke:#ffc784}
+[data-theme=ember] .pinCaption{background:#0d0d1cf7}
+[data-theme=ember] [data-category]{--poi:#dfc5dc}
+[data-theme=ember] [data-category=shop]{--poi:#ffd486}
+[data-theme=ember] :is([data-category=cafe],[data-category=food]){--poi:#ffb57a}
+[data-theme=ember] [data-category=health]{--poi:#ff9884}
+[data-theme=ember] [data-category=transit]{--poi:#ccc1ff}
+[data-theme=ember] [data-category=park]{--poi:#c2d0a4}
+[data-theme=ember] .placeTag{box-shadow:0 0 0 2px var(--paper)}
+[data-theme=ember] .useCenter{background:var(--accent);color:var(--paper)}
+[data-theme=ember] .useCenter:hover{background:#ffc183}
+[data-theme=ember] .taskPin path{fill:var(--accent);stroke:var(--paper)}
+[data-theme=ember] .taskPin circle{fill:var(--paper)}
+@media(max-width:360px){
+ [data-theme=ember] .brand{gap:1px}
+ .themeChoice{padding-inline:7px}
+}

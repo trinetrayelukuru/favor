@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="348" viewBox="0 0 1200 348" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <title>Favor • One trip. Two errands.</title>
+ <desc>Share a pickup with friends already nearby. The checkmark pin and a friend stand above a folded map.</desc>
+ <defs>
+  <linearGradient id="canvas" x2="1" y2=".42"><stop stop-color="#0b161e"/><stop offset=".56" stop-color="#0b0e15"/><stop offset="1" stop-color="#192239"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#1dc5dd" stop-opacity=".18"/><stop offset="1" stop-color="#1dc5dd" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.2" fill="#92c4e3" fill-opacity=".22"/></pattern>
+  <linearGradient id="fade"><stop stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <mask id="dither"><rect x="580" y="0" width="620" height="348" fill="url(#fade)"/></mask>
+  <clipPath id="bounds"><rect width="1200" height="348" rx="24"/></clipPath>
+ </defs>
+ <g clip-path="url(#bounds)">
+  <rect width="1200" height="348" fill="url(#canvas)"/>
+  <ellipse cx="937" cy="164" rx="410" ry="270" fill="url(#light)"/>
+  <rect width="1200" height="348" fill="url(#dots)" mask="url(#dither)"/>
+  <path d="M-35 319C87 261 170 403 282 353S492 292 590 323 714 329 761 255" stroke="#808bd1" opacity=".24" stroke-width="2" stroke-dasharray="5 10"/>
+ </g>
+ <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="64" y="53" width="56" height="56" rx="18" fill="#22d3ee"/>
+  <path d="M76 77 108 66 99 98 91 85 76 77ZM91 85 108 66" stroke="#06141f" stroke-width="3.1"/>
+  <text x="134" y="99" fill="#f5f8ff" font-size="54" font-weight="750" letter-spacing="-3">favor</text>
+  <text x="61" y="199" font-size="64" font-weight="700" letter-spacing="-2.8" fill="#f2f5fc">One trip. <tspan fill="#39dded">Two errands.</tspan></text>
+  <text x="65" y="253" font-size="27" fill="#b7c6da">Share a pickup with friends already nearby.</text>
+ </g>
+ <g transform="translate(720 19) scale(1.35)">
+ <defs>
+  <linearGradient id="sea" x2="1" y2="1"><stop stop-color="#263b5b"/><stop offset="1" stop-color="#182339"/></linearGradient>
+  <linearGradient id="pinGloss" x1=".2" x2=".65" y2="1"><stop stop-color="#fff" stop-opacity=".4"/><stop offset=".52" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#092342" stop-opacity=".18"/></linearGradient>
+  <path id="land" d="M14 180 44 95 119 69 222 96 302 71 331 160 236 199 121 164Z"/>
+  <path id="pinCut" d="M172 139C159 126 126 99 126 73a46 46 0 1 1 92 0c0 26-33 53-46 66Z"/>
+  <clipPath id="coast"><use xlink:href="#land"/></clipPath>
+ </defs>
+ <g stroke-width="1.5">
+  <circle cx="172" cy="79" r="63" stroke="#22d3ee" opacity=".19" stroke-dasharray="1 6"/>
+  <path stroke="#a7a9ff" d="M82 45h10m-5-5v10M251 78h8m-4-4v8M275 189h9m-4.5-4.5v9"/>
+  <path stroke="#22d3ee" d="M31 75h8m-4-4v8M312 47h10m-5-5v10M64 195h8m-4-4v8"/>
+ </g>
+ <g id="foldedMap">
+  <use xlink:href="#land" y="6" fill="#101a2a" stroke="#182235" stroke-width="3"/>
+  <use xlink:href="#land" fill="url(#sea)"/>
+  <g clip-path="url(#coast)">
+   <path d="m26 147 7-30 42-19-3 31zM232 96l62-24 21 27-38 16-18-9-24 7zM147 154l65 17 2 27-78-19Z" fill="#216059"/>
+   <path d="M227 75c36 29 4 62 36 71s34 3 83-7" stroke="#287394" stroke-width="14"/>
+   <g stroke="#8398bc" opacity=".43" stroke-width="1.6">
+    <path d="M9 170l88-35 5-65m-9 111 4-46 23 6 32-13-1-61M36 91l84 22 27-11 84 23 73-29M34 117l82-32m-88 72 72-28m-43 38 7-61m67 51 3-61m41 81 2-40m31 57-5-77 21-10 90 26m-33 58-17-83 51-20m-85 101-16-32m93 24-26-125M74 169l7-90M5 138l115 30"/>
+    <path d="m90 69 13 29m60 46 65 17 93-40M152 158l76 21 86-34m-13-23 46-18M153 68l54 17 7 63"/>
+   </g>
+   <path d="m-3 128 122-32 107 35 99-44M38 180l82-48 107 35 111-48" stroke="#8ea9cd" opacity=".68" stroke-width="4"/>
+   <path d="M119 69l2 95 115 35-14-103z" fill="#091227" opacity=".32"/>
+   <path d="M119 69l2 95m101-68 14 103" stroke="#cfdef5" stroke-width="2" opacity=".45"/>
+  </g>
+  <use xlink:href="#land" stroke="#687f9f" stroke-width="1.6"/>
+  <path d="M72 143c18 15 31-30 52-12s30 20 48 8c16-11 28-2 38 6s31 12 37 0c8-17-28-19-24 1s53 10 59-34" stroke="#12182b" stroke-width="6"/>
+  <path d="M72 143c18 15 31-30 52-12s30 20 48 8c16-11 28-2 38 6s31 12 37 0c8-17-28-19-24 1s53 10 59-34" stroke="#f2f6ff" stroke-width="2.6" stroke-dasharray="3 7"/>
+  <ellipse cx="172" cy="139" rx="17" ry="6" fill="#22d3ee" opacity=".3"/>
+  <ellipse cx="172" cy="139" rx="9" ry="3" fill="#22d3ee"/>
+  <circle cx="72" cy="143" r="7" fill="#aeb2ff" stroke="#15192b" stroke-width="3"/>
+  <circle cx="282" cy="112" r="6" fill="#ff8294" stroke="#15192b" stroke-width="3"/>
+ </g>
+ <g id="friendGlyph" stroke="#10192c" stroke-width="3.2">
+  <path d="M74 132c-29-19-30-34-19-45 21-20 54 9 19 45Z" fill="#b6baff"/>
+  <path d="M63 104q8 13 18 0M66 96v2m12-2v2"/>
+ </g>
+ <g id="heroMarker">
+  <use xlink:href="#pinCut" y="4" fill="#0d1521" stroke="#101728" stroke-width="6"/>
+  <use xlink:href="#pinCut" fill="#22d3ee" stroke="#e2f7ff" stroke-opacity=".48" stroke-width="1.5"/>
+  <use xlink:href="#pinCut" fill="url(#pinGloss)"/>
+  <path d="m152 73 14 14 27-30" stroke="#0b0d12" stroke-width="11"/>
+ </g>
+ <path id="giftHeart" d="M278 85q-32-18-19-30 7-6 15 1 4-11 14-7 15 8-10 36Z" fill="#ff8598" stroke="#15182e" stroke-width="3"/>
+</g>
+</svg>

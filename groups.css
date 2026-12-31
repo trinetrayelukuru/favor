@@ -1,0 +1,96 @@
+/* Groups use the same paper, baseline, avatar inks and pressed states as Tasks. */
+nav .active:before{max-width:98%}
+@media(max-width:359px){nav{gap:1px}nav button{font-size:11px}}
+section:is([data-screen=Group],[data-screen=Groups]){width:min(100%,900px)}
+.firstGroup{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:390px;margin:clamp(8px,6dvh,65px) auto 0}
+.firstGroup img{display:block;max-width:88%;height:auto}
+.firstGroup p{margin:0 0 24px}
+.firstGroup .primary{max-width:270px}
+.groupFoot,.firstGroup .groupFoot{color:var(--muted);font-size:14px;line-height:1.55;margin:28px 0 10px}
+.groupBar,.groupFaces,.groupEntry,.fixedMember{display:flex;align-items:center}
+.groupFaces{padding-inline:3px 0;flex:none}
+.groupFaces .portrait{width:33px;height:33px;font-size:14px;outline:2px solid var(--paper)}
+.groupFaces .portrait+.portrait{margin-left:-12px;rotate:7deg}
+.groupFaces .portrait:nth-child(3){rotate:-6deg}
+.groupBar{gap:10px;justify-content:space-between;flex-wrap:wrap}
+.groupBar>span{font-size:14px;color:var(--muted)}
+.groupBar>.newGroup{width:auto;padding-inline:17px}
+.groupList{margin-top:26px}
+.groupEntry{width:100%;min-height:94px;padding:18px 2px;gap:16px;text-align:left;overflow-wrap:anywhere;border-radius:0;border-top:1px dashed #a4ac9f}
+.groupEntry:last-child{border-bottom:1px dashed #a4ac9f}
+.groupEntry strong{font:600 20px/1.45 var(--hand);letter-spacing:-.04em}
+.groupEntry small,.groupRoster small{font-size:14px;font-weight:400;margin-top:5px}
+.groupCount{font-size:13px;color:var(--accent);white-space:nowrap;flex:none;margin-left:auto}
+.groupCount span{font-size:20px;vertical-align:-1px;padding-left:3px}
+.groupBack{margin-bottom:9px}
+[data-screen=Group] h1{display:block;font-size:clamp(25px,5vw,34px);min-height:0;padding-bottom:10px}
+.groupRoom{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.groupRoster{border-bottom:1px dashed #a4ac9f;padding:0 0 20px}
+.groupRoster p{margin:8px 0 2px;font-weight:600}
+.groupRoster .primary{margin:20px auto 7px}
+.groupPosts h2:first-child{margin-top:0}
+.groupEmpty{color:var(--muted);text-align:center}
+.groupEmpty .trail{max-width:225px;margin:6px auto}
+.groupProgress .tile{opacity:.8}
+.groupProgress b{color:var(--muted)}
+.groupDialog fieldset{border:0;padding:0;min-width:0;margin:12px 0}
+.groupDialog legend{padding:0;font-size:15px;font-weight:650;margin-bottom:8px}
+.groupDialog .check{display:flex;padding:6px 4px;margin:0;gap:12px;border-bottom:1px dashed var(--rule);min-height:54px}
+.groupDialog label.check{cursor:pointer}
+.groupDialog .check input{margin-left:auto}
+.groupDialog .fixedMember small{font-weight:400;font-size:12px}
+.groupDialog .groupTitle{font-family:var(--hand);font-size:19px}
+.groupDialog .leaveGroup{width:100%;color:var(--rust);border-color:var(--rust)}
+.groupDialog [role=alert]:empty{display:none}
+.groupTag{color:var(--accent);display:flex;align-items:center;gap:5px;overflow-wrap:anywhere}
+.groupTag svg{width:17px;height:17px;stroke-width:1.8}
+.sheetBody .groupTag{margin:0 0 6px}
+.card .groupTag,.taskRow .groupTag,.vHead .groupTag{color:var(--accent);font-weight:600}
+.fixedAudience{margin:0 0 16px;padding-bottom:10px;border-bottom:1px dashed #a4ac9f;overflow-wrap:anywhere}
+.fixedAudience .vLink{text-align:left;padding-left:0;max-width:100%}
+.audienceHint{overflow-wrap:anywhere}
+.compose select[name=audience]{background-color:var(--brush);color:var(--accent);font-weight:600}
+.compose [type=hidden]{display:none}
+@media(min-width:740px){
+ .groupRoom{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:40px;align-items:start}
+ .groupRoster{border-bottom:0;padding-right:24px;border-right:1px dashed #a4ac9f}
+ .groupList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+ .groupEntry:last-child{border-bottom:0}
+}
+@media(max-width:380px){
+ .groupEntry{gap:10px}.groupFaces .portrait{width:29px;height:29px}
+ .groupCount{font-size:12px}.groupEntry strong{font-size:18px}
+}
+@media(max-height:540px) and (min-width:540px){
+ .firstGroup{display:grid;grid-template-columns:34% 1fr;max-width:660px;margin-top:0;text-align:left;column-gap:18px}
+ .firstGroup img{grid-row:1/5;width:100%}
+ .firstGroup h2{margin-top:0}
+ .firstGroup p{margin-bottom:12px}
+ .firstGroup .groupFoot{margin-top:14px}
+}
+/* Keep the first favor visible after posting, even on short phone screens. */
+@media(max-height:700px){
+ section[data-screen=Group]{padding-top:5px}
+ .groupBack{margin:0}
+ [data-screen=Group] h1{margin-bottom:12px;font-size:24px;padding-bottom:6px}
+ [data-screen=Group]>aside:not(:empty){margin:6px 0 9px;padding-block:6px}
+ .groupRoster{padding-bottom:12px}
+ .groupRoster .primary{margin:9px 0 4px}
+ .groupRoom{gap:14px}
+ .groupRoster p{margin:3px 0 0}
+ .groupPosts h2{font-size:19px;margin-bottom:2px}
+ .groupRoster small{font-size:13px}
+}
+@media(max-height:540px) and (min-width:560px){
+ section[data-screen=Group]{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:16px;row-gap:6px;padding:5px 16px 15px}
+ [data-screen=Group] .groupBack{grid-area:1/1}
+ [data-screen=Group] h1{grid-area:1/2;font-size:21px;align-self:center;margin:0;padding:0}
+ [data-screen=Group]>:is(aside,.groupRoom,.campusCredit){grid-column:1/-1}
+ .groupRoom{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start;gap:18px}
+ .groupRoster{border:0;border-right:1px dashed var(--rule);padding-right:14px}
+ .groupRoster p{margin:0}
+ .groupRoster .groupFaces .portrait{width:30px;height:30px}
+ [data-screen=Group]>aside:not(:empty){margin:0;padding:3px 12px;font-size:13px}
+ .groupRoster .primary{margin:5px 0 0;min-height:44px}
+ .groupPosts .card{min-height:66px;padding-block:10px}
+}

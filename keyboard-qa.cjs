@@ -1,0 +1,70 @@
+// Visual viewport pressure and activation tests, no mobile hardware required.
+const test=require('./browser-qa.cjs')
+test('keyboard',[[390,844],[844,390],[360,740],[768,1024]],async({width,height,wait,send,click,key,js,assess,snap})=>{
+ const resize=async h=>{
+  await send('Emulation.setDeviceMetricsOverride',{width,height:h,mobile:true,deviceScaleFactor:1})
+  await wait(300)
+ }
+ const short=height<450?244:380
+ async function field(selector,text){
+  await js('document.querySelector('+JSON.stringify(selector)+').focus()')
+  await resize(short)
+  await send('Input.insertText',{text})
+  await wait(200)
+ }
+ async function target(label,selector){
+  await assess(label,'(()=>{let b=document.querySelector('+JSON.stringify(selector)+');if(!b)return false;let r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.height>=44&&b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))})()')
+ }
+ // Only the visual viewport changes in overlay mode.
+ await js(`window.origHeader=document.querySelector('header').getBoundingClientRect().top
+ window.origShell=root.offsetHeight
+ window.coverKeyboard=h=>{Object.defineProperty(visualViewport,'height',{configurable:true,value:h});visualViewport.dispatchEvent(new Event('resize'))}
+ document.querySelector('#find').focus();coverKeyboard(${short});true`)
+ await wait(200)
+ await assess('overlay keeps header and map anchored','document.querySelector("header").offsetHeight>0&&root.offsetHeight===origShell&&document.querySelector("header").getBoundingClientRect().top===origHeader')
+ await js("delete visualViewport.height;visualViewport.dispatchEvent(new Event('resize'));true")
+ await field('#find','12.97040, 79.15980')
+ await snap('keyboard-map')
+ await target('map result','#hits button')
+ await click('#hits button')
+ await resize(height)
+ await js("go('New favor');true")
+ await wait(350)
+ await click('.compose .searchpin')
+ await field('dialog input','12.97040, 79.15980')
+ await snap('keyboard-query')
+ await target('pin result','dialog .matches button')
+ await click('dialog .matches button')
+ await resize(height)
+ await field('.landmark','Market')
+ await snap('keyboard-post')
+ await target('post reachable','.compose .primary')
+ await js('window.flights=0;new MutationObserver(rows=>{for(const row of rows)for(const n of row.addedNodes)if(n.classList?.contains("foldFlight"))flights++}).observe(document.body,{childList:true});true')
+ await click('.compose .primary')
+ await resize(height)
+ await assess('posted with motion preference','page!=="New favor"&&s.tasks.length===5&&flights==='+Number(width>360))
+ await js("go('Groups');true")
+ await wait(290)
+ await click('.newGroup')
+ await field('dialog input[name=title]','Team')
+ await snap('keyboard-group')
+ await target('create group reachable','dialog .primary')
+ await click('dialog .primary')
+ await resize(height)
+ await assess('group created','page==="Group"&&s.groups.length===1')
+ await js("go('Profile');favorSettings.open('device');true")
+ await wait(300)
+ for(const name of ['places','labels','fold'])await click('.settingsPane [name='+name+']')
+ await assess('preferences saved','["places","labels","fold"].every(n=>!favorSettings.enabled(n)&&JSON.parse(memory.get("favor.look.1"))[n]===false)')
+ await key('Escape',27)
+ await wait(250)
+ await js("go('Nearby');true")
+ await wait(400)
+ await assess('map cleaned up','!document.querySelector(".placeTag,.pinCaption")&&!!document.querySelector(".taskMarker")')
+ await click('nav [aria-label="New favor"]')
+ await assess('fold turned off','!document.querySelector(".foldFlight")')
+ await js("go('Profile');favorSettings.open('device');true")
+ await wait(270)
+ for(const name of ['places','labels','fold'])await click('.settingsPane [name='+name+']')
+ await assess('preferences re-enabled','["places","labels","fold"].every(n=>favorSettings.enabled(n))')
+})

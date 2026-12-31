@@ -1,0 +1,11 @@
+require('./browser-qa.cjs')('brand',[[320,640],[390,844],[1280,800]],async({assess,wait,snap,js})=>{
+ await wait(450)
+ await assess('title',"document.title==='Favor · World map'")
+ await assess('original map',"!!document.querySelector('.geoViewport')&&!!document.querySelector('.sheet')")
+ await assess('header and icon',"document.querySelector('.brand').innerText.startsWith('favor')&&document.querySelector('.brand img').naturalWidth>0")
+ await assess('width',"document.querySelector('header').scrollWidth<=innerWidth")
+ await assess('same demo record',"key==='loop.vit.vellore.1'")
+ await snap('main-favor')
+ await js("go('Tasks')")
+ await assess('brand after navigating',"document.querySelector('.brand').innerText.startsWith('favor')")
+})

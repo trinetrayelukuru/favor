@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 278 138" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <path id="map" d="M28 43 99 19l80 21 71-24 12 88-76 25-90-22-80 20Z"/>
+  <clipPath id="crop"><use href="#map"/></clipPath>
+  <linearGradient id="face" x1="0" y1="1" x2=".9" y2="0">
+   <stop stop-color="#19263c"/><stop offset="1" stop-color="#314363"/>
+  </linearGradient>
+ </defs>
+ <use href="#map" fill="url(#face)"/>
+ <g clip-path="url(#crop)">
+  <path d="m25 56 40-12 7 22-22 10 11 27-31 18Zm152 13 22-18 10 22 36-14 8 21-54 20Z" fill="#225153"/>
+  <path d="M153 145q1-33 16-46c16-14 7-32 28-43s28-17 45-50" stroke="#3872a4" stroke-width="14"/>
+  <g stroke="#7289a6" stroke-width="1.5" opacity=".55">
+   <path d="m43 32 17 49 9 44M75 26l10 47 4 41m32-93-1 56-5 41m44-93-8 45-13 56M33 88l69-24 40 11 10-4m-78-5 32-15 46 10m-44-26 48 13M67 87l34-11 34 10-10 31M54 113l55-19 57 12M205 23l14 42 32 42m-77-53 91-29m-11 50-65 25m15-47 26 66m-28-13 66-21"/>
+  </g>
+  <path d="M6 96 97 62l69 20q9 3 19-2l80-36M89 11l22 136m54-42 71-4 39-18" stroke="#637fa2" stroke-width="4"/>
+  <path d="m99 19 80 21 7 89-90-22Z" fill="#070c20" opacity=".25"/>
+  <path d="m99 20-3 86m83-66 7 89" stroke="#fff" opacity=".18"/>
+ </g>
+ <use href="#map" stroke="#59728f" stroke-width="1.4"/>
+ <path d="M72 91q45 18 68-9c29-35 38 26 73-10" stroke="#f0fafc" stroke-width="2.5" stroke-dasharray="4 6"/>
+ <ellipse cx="72" cy="91" rx="12" ry="4" fill="#080e24" opacity=".6"/>
+ <ellipse cx="213" cy="72" rx="12" ry="4" fill="#080e24" opacity=".6"/>
+ <g stroke="#0a1020" stroke-width="2.5">
+  <path d="M72 91C67 84 47 72 47 56a25 25 0 0 1 50 0c0 16-20 28-25 35Z" fill="#b9aeff"/>
+  <path d="M63 52v4m17-5v4m-15 7q7 9 15-1" stroke-width="3.2"/>
+  <path d="M213 72c-6-7-28-23-28-40a28 28 0 0 1 56 0c0 17-22 33-28 40Z" fill="#37dbef"/>
+  <path d="m201 32 8 9 16-18" stroke-width="5"/>
+ </g>
+ <path d="M143 50c-22-14-6-23 0-15 6-9 20 1 0 15Z" fill="#ff8399" stroke="#0a1020" stroke-width="2"/>
+ <path d="M37 14v12m-6-6h12m218 29v8m-4-4h8" stroke="#37dbef" stroke-width="2.4"/>
+ <circle cx="164" cy="20" r="3" fill="#b9aeff"/><circle cx="12" cy="68" r="3" fill="#ff8399"/>
+</svg>

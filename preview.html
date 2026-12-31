@@ -1,0 +1,9 @@
+﻿<!doctype html><meta charset="utf-8"><style>body{margin:0;display:flex;gap:4px}iframe{border:none;height:844px}</style><body>
+<script>
+const screens=location.hash==="#tasks"?[[390,"go('New favor')"],[320,"accept(s,s.tasks[1]);go('Handover',1)"],[390,"go('Privacy')"]]:[[390,''],[320,"setTimeout(()=>document.querySelector('#profile').click(),250)"],[390,"go('Friends')"]];for(let [width,action] of screens){
+ const frame=document.createElement('iframe')
+ frame.width=width; frame.style.flexShrink=0
+ frame.srcdoc='<link rel="stylesheet" href="style.css"><script>const localStorage={getItem(){return null},setItem(){}}<\/script><main id="app"></main><script src="model.js"><\/script><script src="locations.js"><\/script><script src="app.js"><\/script><script>'+action+'<\/script>'
+ document.body.append(frame)
+}
+</script>
