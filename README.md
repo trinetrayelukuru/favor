@@ -4,6 +4,7 @@
 
 <p align="center">
   <strong><a href="https://small-mouse-b9e3.yelkurutrinetra.workers.dev/">Open Favor</a></strong> &nbsp; · &nbsp;
+  <a href="#download-and-install">Download</a> &nbsp; · &nbsp;
   <a href="#try-it-solo">Try the demo</a> &nbsp; · &nbsp;
   <a href="#use-it-with-friends">Use it with friends</a> &nbsp; · &nbsp;
   <a href="#run-locally">Run locally</a> &nbsp; · &nbsp;
@@ -26,6 +27,12 @@ With Favor, I can pin a book pickup at the library and share it with my group. A
   <a href="docs/images/tasks.png"><img src="docs/images/tasks.png" alt="Tasks with an urgent pickup and an open request" width="30%"></a>
 </p>
 <p align="center"><em>Choose a mode · Find a nearby pin · See who needs help</em></p>
+
+## Download and install
+
+**Android** · [Open Favor in Chrome](https://small-mouse-b9e3.yelkurutrinetra.workers.dev/) → **⋮** → **Add to Home screen** → **Install**. If Chrome offers **Create shortcut**, choose that instead. Favor runs as a web app, so you don’t need an APK.
+
+**Source code** · Open [GitHub Releases](https://github.com/trinetrayelukuru/favor/releases), expand **Assets** and choose **Source code (zip)**. Extract the ZIP and follow [Run locally](#run-locally).
 
 ## Try it solo
 
@@ -85,10 +92,6 @@ In **Settings → Notifications**, choose favor requests and proximity alerts se
 ### Map privacy
 
 The map provider receives the area you view. **Search worldwide** sends your query to Photon. Opening walking directions sends the destination to Google Maps. Place coverage varies by area. If tiles are unavailable, Favor shows a labeled coordinate grid. [More about map data and privacy](docs/guide.md#maps-and-privacy)
-
-### On Android
-
-Open the [HTTPS app](https://small-mouse-b9e3.yelkurutrinetra.workers.dev/) in Chrome. Choose **Profile → Add to home screen** or use Chrome’s menu. Pick **Install** if offered. Some browsers create a shortcut. A laptop’s loopback address only works on that laptop.
 
 ## Run locally
 
