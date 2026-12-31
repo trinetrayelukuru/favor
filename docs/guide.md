@@ -6,7 +6,7 @@ This guide describes the static browser demo. The [optional connected mode](../b
 
 ## Run
 
-From the repository root, run `python -m http.server 8000 --bind 127.0.0.1`. Open [the local app](http://127.0.0.1:8000/) in a browser. Stop the server with Ctrl+C. The local server has no Worker API, so it opens the demo directly.
+From the repository root, run `python -I scripts/package-preview.py --serve`. Open [the local app](http://127.0.0.1:8000/) in a browser. Stop the server with Ctrl+C. The server assembles only the allowlisted browser assets in `dist/public/` and opens the demo directly. Stop and restart after editing source files.
 
 On the [hosted app](https://small-mouse-b9e3.yelkurutrinetra.workers.dev/), choose **Explore demo** to follow this guide. **Continue with Google** opens the separate connected mode. A local record stays in its browser and origin. Changing the host or port gives you a different record. Avoid editing the same demo in several tabs.
 
@@ -56,43 +56,43 @@ The main page uses the [OpenFreeMap public instance](https://openfreemap.org/) f
 - The map starts on the selected simulated stop. The original VIT examples and saved pin indices remain intact. Pan anywhere in Web Mercator (roughly 85.05° south to 85.05° north). A tab remembers the last view while navigating with the same demo profile and stop. The crosshair returns to your stop. Selecting a result changes the view. Move demo stop changes the simulated position.
 - Displayed tiles reveal the viewed area to the tile provider. Hover, local matches, category filters and coordinates do not make separate geocoding requests. Moving the camera can request new tiles. Using GPS or viewing a shared position can load tiles for that area. Browser geolocation starts only after user opt-in.
 - Search worldwide submits the typed query to [Photon](https://github.com/komoot/photon#demo-server). Use public place names only. The public demo is for very occasional searches. Production or heavier use needs a separately hosted search service. No search-as-you-type traffic or automatic fallback to a credentialed service. A small in-memory cache avoids repeating recent queries. Search results may differ from the tile dataset.
-- At zoom 14 and higher, named POIs come from visible tiles. Data can be incomplete, stale or misclassified. Zoom closer for more detail. Mapped pins can indicate a building center rather than the entrance. Dashed markers, where present, are local or approximate. Custom names remain unverified. See [campus source notes](../CAMPUS.md) for the old fixture directory only.
+- At zoom 14 and higher, named POIs come from visible tiles. Data can be incomplete, stale or misclassified. Zoom closer for more detail. Mapped pins can indicate a building center rather than the entrance. Dashed markers, where present, are local or approximate. Custom names remain unverified. The VIT landmarks are approximate demo data.
 - When tiles are unavailable the view shows a coordinate grid and a retry control. Any available campus samples or saved custom pins are labeled separately. Partial coverage, zoomed-out maps and no mapped matches have distinct messages. No real-time inventory, opening hours, directions or guarantee of availability.
 - The old local Geoapify adapter is not loaded. Its saved settings have not been migrated or removed. Do not activate the legacy test pages. The new map only uses anonymous requests and never needs a provider key.
 
 ## Development
 
-Use the root [index.html](../index.html) as the app entry point. The earlier CLI experiment in `favor/` and `src/` is retained for reference. [Campus notes](../CAMPUS.md) cover the previous bounded map. Neither prototype controls the current app.
+The application starts in [frontend/index.html](../frontend/index.html). Run the preview command above from the repository root. [scripts/public-files.json](../scripts/public-files.json) maps the folders to their public URLs, including the original manifest, notification worker and JavaScript paths. The browser tests read the same manifest.
 
-- **Data.** [model.js](../model.js) contains demo rules. Keep the existing storage key and saved place indices stable. The connected API and database migrations live under [backend](../backend/README.md).
-- **Maps.** [locations.js](../locations.js) links search, gestures and pins. [world.js](../world.js) reads public vector tiles. [explore.js](../explore.js) handles the drawer, filters, bookmarks and trips. After editing [config/assets.ts](../config/assets.ts), run `node sync-assets.cjs` and include the generated JavaScript. The TypeScript file needs to remain compatible with the sync tool. The blank `.env.example` is for future tooling. The app does not read it.
-- **Design.** [surfaces.css](../surfaces.css) defines the final layout and visual hierarchy. [mobile-shell.css](../mobile-shell.css) handles touch controls and the keyboard. [BITS.md](../BITS.md) describes the browser ports and license. Other pattern references include [Glide Select](https://reactbits.dev/micro/glide-select), [CountUp](https://reactbits.dev/text-animations/count-up) and [Stepper](https://reactbits.dev/components/stepper).
-- **Packaging.** `python -I package-source.py` creates the source and preview archives under `dist/`. `python -I package-preview.py --worker-assets` assembles the public file list in `dist/public/`. Only the second directory belongs in the static asset binding. These commands stay local.
+- **Data.** [model.js](../frontend/js/model.js) contains demo rules. Keep the existing storage key and saved place indices stable. The connected API and database migrations live under [backend](../backend/README.md).
+- **Maps.** [locations.js](../frontend/js/locations.js) links search, gestures and pins. [world.js](../frontend/js/world.js) reads public vector tiles. [explore.js](../frontend/js/explore.js) handles the drawer, filters, bookmarks and trips. Keep [assets.ts](../frontend/config/assets.ts) valid as browser JavaScript. The packager publishes it as `config/assets.js`. Only public settings belong here.
+- **Design.** [surfaces.css](../frontend/css/surfaces.css) defines the final layout and visual hierarchy. [mobile-shell.css](../frontend/css/mobile-shell.css) handles touch controls and the keyboard. [React Bits documentation](react-bits.md) describes the browser ports and license. Other pattern references include [Glide Select](https://reactbits.dev/micro/glide-select), [CountUp](https://reactbits.dev/text-animations/count-up) and [Stepper](https://reactbits.dev/components/stepper).
+- **Packaging.** `python -I scripts/package-source.py` creates the source and preview archives under `dist/`. `python -I scripts/package-preview.py --worker-assets` assembles the public file list in `dist/public/`. The static asset binding points to `dist/public/`. Use `python -I scripts/package-worker.py` for a standalone Worker bundle. These commands stay local.
 
 ## Isolated verification
 
 Run the first three checks from the repository root using Node.js. The remaining browser suites use Windows, Node.js, Python 3 on PATH as `python`, and Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`. The Windows-only pipe helper does not open a debugging port.
 
 ```powershell
-node test.js
-node groups-test.cjs
-node mobile-test.cjs
-node ember-qa.cjs
-node mobile-qa.cjs
-node groups-qa.cjs
-node brand-qa.cjs
-node launch-qa.cjs
-node keyboard-qa.cjs
-node surfaces-qa.cjs
-node backend/tests/connected-qa.cjs
-node backend/tests/live-qa.cjs
-node vault-qa.cjs
-node gesture-qa.cjs
-node paper-qa.cjs
+node tests/unit/model-test.cjs
+node tests/unit/groups-test.cjs
+node tests/unit/mobile-test.cjs
+node tests/browser/ember-qa.cjs
+node tests/browser/mobile-qa.cjs
+node tests/browser/groups-qa.cjs
+node tests/browser/brand-qa.cjs
+node tests/browser/launch-qa.cjs
+node tests/browser/keyboard-qa.cjs
+node tests/browser/surfaces-qa.cjs
+node tests/backend/connected-qa.cjs
+node tests/backend/live-qa.cjs
+node tests/browser/vault-qa.cjs
+node tests/browser/gesture-qa.cjs
+node tests/browser/paper-qa.cjs
 ```
 
-The Ember checks use synthetic vector tiles and stand-in browser installation events. To regenerate the maskable icons from the original envelope, run `node make-icons.cjs` with the browser test prerequisites. The mobile checks substitute GPS readings, permission responses, notification delivery and service worker clients. They never request real permissions. These offline browser suites share browser-qa.cjs and browser-pipe.py. They use inherited pipes, temporary Chrome test profiles, in-memory state, blocked HTTPS, and intercepted project files. They do not need a running server.
+The Ember checks use synthetic vector tiles and stand-in browser installation events. To regenerate the maskable icons from the original envelope, run `node scripts/make-icons.cjs` with the browser test prerequisites. The mobile checks substitute GPS readings, permission responses, notification delivery and service worker clients. They never request real permissions. These offline browser suites share browser-qa.cjs and browser-pipe.py. They use inherited pipes, temporary Chrome test profiles, in-memory state, blocked HTTPS, and intercepted project files. They do not need a running server.
 
-For an occasional live public data check, run `node world-qa.cjs`. The same isolated browser harness allows only public map tiles and specific public test queries. Its outage cases temporarily reject requests in the test page and verify recovery. To exercise rotation on public map data, run `node rotate-qa.cjs`. Reports and screenshots use qa- prefixes. The paper test checks rendered text and solid background colors for active views, sizes of form controls and buttons, keyboard input, motion and touch emulation. It does not measure glyph antialiasing, the canvas, every hover state or complex color compositing. Map labels and markers also have list equivalents. Older provider, campus, cursor, preference and map suites target retired code paths. They are not release checks for the worldwide build.
+For an occasional live public data check, run `node tests/browser/world-qa.cjs`. The same isolated browser harness allows only public map tiles and specific public test queries. Its outage cases temporarily reject requests in the test page and verify recovery. To exercise rotation on public map data, run `node tests/browser/rotate-qa.cjs`. Reports and screenshots go to the ignored `test-results/` folder. The paper test checks rendered text and solid background colors for active views, sizes of form controls and buttons, keyboard input, motion and touch emulation. It does not measure glyph antialiasing, the canvas, every hover state or complex color compositing. Map labels and markers also have list equivalents.
 
 Run the browser suites sequentially. Multiple Chrome instances on a busy computer can cause timeout failures. Browser emulation does not verify a physical phone, a real screen reader, clipboard integration, GPS accuracy, native notifications or installed-PWA behavior. Remote push and private document storage are outside this build.

@@ -1,0 +1,65 @@
+const assert=require('node:assert/strict')
+const {fresh,myGroups,createGroup,groupFor,changeMembers,canViewFavor,canSeeGroupPost,canAccept,accept,nearby,complete,toggle,visiblePosition}=require('../../frontend/js/model')
+const s=fresh()
+delete s.groups
+assert.deepEqual(myGroups(s),[])
+const originals=JSON.stringify(s)
+assert.equal(createGroup(s,' \t ',[]),undefined)
+assert.equal(JSON.stringify(s),originals)
+const one=createGroup(s,'  Reading   club  ',[3,1,3,73,-1,0])
+const two=createGroup(s,'Reading club',[2])
+assert.equal(one.name,'Reading club')
+assert.deepEqual(one.members,[0,3,1])
+assert.notEqual(one.id,two.id)
+for(let n=0;n<100;n++)createGroup(s,'Group '+n,[1])
+assert.equal(myGroups(s).length,102)
+assert.equal(new Set(s.groups.map(g=>g.id)).size,102)
+const task={owner:0,helper:null,groupId:one.id,place:0,job:0,sharePin:true,receipt:true,done:false}
+s.tasks.unshift(task)
+assert(!canAccept(s,task))
+s.me=2
+assert.deepEqual(myGroups(s),[two])
+assert.equal(groupFor(s,one.id),undefined)
+assert(!canViewFavor(s,task))
+assert(!canSeeGroupPost(s,task))
+assert(!changeMembers(s,one.id,[0,1,2,3]))
+assert(!nearby(s).includes(task))
+accept(s,task)
+assert.equal(task.helper,null)
+s.me=3
+assert.equal(myGroups(s).length,1)
+assert(canViewFavor(s,task)&&!canAccept(s,task))
+task.sharePin=false
+assert(!canViewFavor(s,task))
+s.pos[3]=0
+assert(canViewFavor(s,task)&&canAccept(s,task))
+assert(!changeMembers(s,one.id,[0,1,2,3]))
+assert.equal(visiblePosition(s,0,3),null)
+toggle(s,'live',0)
+assert.equal(visiblePosition(s,3,0),null)
+accept(s,task)
+assert.equal(task.helper,3)
+assert(!changeMembers(s,one.id,[0,1]))
+s.me=0
+assert(!changeMembers(s,one.id,[1]))
+s.me=1
+assert(!canViewFavor(s,task)&&canSeeGroupPost(s,task))
+accept(s,task);complete(s,task,true,true)
+assert(!task.done&&task.helper===3)
+s.me=3
+const score=s.history[3][0]
+complete(s,task,false,false)
+assert(!task.done)
+complete(s,task,true,false)
+complete(s,task,true,false)
+assert(task.done&&s.history[3][0]===score+1)
+assert(changeMembers(s,one.id,[0,1]))
+assert(!canViewFavor(s,task)&&!canSeeGroupPost(s,task))
+s.me=0
+assert(changeMembers(s,one.id,[1,2,2,3]))
+assert.deepEqual(one.members,[0,1,2,3])
+s.me=2
+assert(canSeeGroupPost(s,task))
+assert(!canViewFavor(s,{...task,groupId:9999,helper:null,done:false}))
+assert.deepEqual(myGroups(JSON.parse(JSON.stringify(s))),myGroups(s))
+console.log('Groups: model, migration, visibility and membership checks passed')

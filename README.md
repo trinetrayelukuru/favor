@@ -84,40 +84,40 @@ Open the [HTTPS app](https://small-mouse-b9e3.yelkurutrinetra.workers.dev/) in C
 
 ## Run locally
 
-The static demo needs Python 3 and a browser. No package installation, API key or build step is required.
+The static demo needs Python 3 and a browser. A single command assembles the browser files and runs the demo. No package installation or API key is required.
 
 ```sh
 git clone https://github.com/trinetrayelukuru/favor.git
 cd favor
-python -m http.server 8000 --bind 127.0.0.1
+python -I scripts/package-preview.py --serve
 ```
 
-Open [127.0.0.1:8000](http://127.0.0.1:8000/). The static server opens the demo directly. Stop it with **Ctrl+C**. On systems where Python 3 is named `python3`, use that command instead.
+Open [127.0.0.1:8000](http://127.0.0.1:8000/). The server opens the demo directly and serves only `dist/public/`. Restart it after editing frontend files. Stop it with **Ctrl+C**. On systems where Python 3 is named `python3`, use that command instead.
 
 **Running your own connected instance** requires a Cloudflare Worker, D1 and a Google web OAuth client. Follow the [backend guide](backend/README.md) for the database migrations, callback, bindings and checks. Keep secrets out of client files and Git. Serve only the packaged public assets on a public host.
 
 ## Inside the repository
 
-| Start here | Purpose |
+| Folder | What’s inside |
 | --- | --- |
-| [index.html](index.html) · [app.js](app.js) · [model.js](model.js) | Launch screen, navigation, local state and eligibility rules |
-| [explore.js](explore.js) · [locations.js](locations.js) · [world.js](world.js) | Map interactions, place selection and vector tile rendering |
-| [groups.js](groups.js) · [vault.js](vault.js) · [mobile.js](mobile.js) | Demo groups, handovers, location controls and activity |
-| [account.js](account.js) · [settings.js](settings.js) · [live-map.js](live-map.js) | Connected accounts, audiences, friend markers and alerts |
-| [backend/](backend/) | Worker API, Google sign-in, D1 migrations and isolated integration tests |
-| [surfaces.css](surfaces.css) · [bits.js](bits.js) · [fold-send.js](fold-send.js) | Responsive layout and motion in plain browser JavaScript |
-| [Developer guide](docs/guide.md) · [Motion credits](BITS.md) | Tooling, map behavior, packaging and design sources |
+| [frontend/](frontend/) | The [entry page](frontend/index.html), [JavaScript](frontend/js/), [styles](frontend/css/), [images](frontend/images/) and [public configuration](frontend/config/assets.ts) |
+| [backend/](backend/) | Cloudflare Worker, Google sign-in, group and location APIs, D1 migrations and [setup instructions](backend/README.md) |
+| [tests/](tests/) | [Unit tests](tests/unit/), [browser workflows](tests/browser/) and [backend fixtures and integration tests](tests/backend/) |
+| [scripts/](scripts/) | Preview server, public asset list, icon generator and package builders |
+| [docs/](docs/) | [Developer guide](docs/guide.md), [React Bits credits](docs/react-bits.md) and [screenshots](docs/images/) |
+
+The [asset manifest](scripts/public-files.json) maps organized source folders to the app’s existing URLs. Keep credentials, local Wrangler state, generated archives and test captures out of commits.
 
 ### Verify a checkout
 
 Run these checks with Node.js 24. The backend tests use an in-memory database and synthetic identities.
 
 ```sh
-node test.js
-node groups-test.cjs
-node mobile-test.cjs
-node backend/tests/backend-test.mjs
-node backend/tests/social-test.mjs
+node tests/unit/model-test.cjs
+node tests/unit/groups-test.cjs
+node tests/unit/mobile-test.cjs
+node tests/backend/backend-test.mjs
+node tests/backend/social-test.mjs
 ```
 
 The [browser test guide](docs/guide.md#isolated-verification) covers simulated phones, touch, rotation, keyboard use, reduced motion and the connected workflows. Physical Android, screen reader and real GPS testing remain separate checks.
@@ -128,4 +128,4 @@ Worldwide places depend on local mapping coverage. Tile requests disclose the vi
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://openmaptiles.org/) · [Photon](https://github.com/komoot/photon)
 
-The interface adapts [React Bits](https://reactbits.dev/) interactions for a static browser runtime. See the [source notes](BITS.md) and [included license](REACT-BITS-LICENSE.md).
+The interface adapts [React Bits](https://reactbits.dev/) interactions for a static browser runtime. See the [source notes](docs/react-bits.md) and [included license](frontend/REACT-BITS-LICENSE.md).

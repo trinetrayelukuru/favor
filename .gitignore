@@ -1,7 +1,6 @@
 # Per-machine environment and credentials
 .env
 .env.*
-!.env.example
 *.local
 *.local.*
 *.pem
@@ -57,7 +56,7 @@ cloudflare*.json
 client_secret*.json
 service-account*.json
 
-# Browser profiles, test artifacts and previous exports
+# Browser profiles, test artifacts and previous exports (including the archive under dist/)
 /.qa-*/
 /qa-*.json
 /qa-*.png

@@ -29,12 +29,12 @@ In **Notifications**, proximity checks use local GPS and visible favors and frie
 From the project root, using the existing Node.js 24 and Python 3 tools on Windows, run
 
 ```powershell
-node backend/tests/backend-test.mjs
-node backend/tests/connected-qa.cjs
-node backend/tests/social-test.mjs
-node backend/tests/live-qa.cjs
-node keyboard-qa.cjs
-python -I package-preview.py --worker-assets
+node tests/backend/backend-test.mjs
+node tests/backend/connected-qa.cjs
+node tests/backend/social-test.mjs
+node tests/backend/live-qa.cjs
+node tests/browser/keyboard-qa.cjs
+python -I scripts/package-preview.py --worker-assets
 ```
 
 The first test calls the actual Worker request handler with an in-memory SQLite adapter. It simulates the Google token and user-info endpoints. The second uses the existing Chrome debugging pipe harness, synthetic account sessions, simulated GPS and a memory-only browser store. It intercepts the API locally and blocks provider connections. No test login or API shortcut is shipped in the Worker. The social tests cover permitted audiences, revocation, expiry, profile changes, proximity events and alert delivery to a stub. The keyboard suite resizes the browser viewport. The final command assembles the public allowlist under `dist/public`. It does not publish anything. Run it again after UI changes.
