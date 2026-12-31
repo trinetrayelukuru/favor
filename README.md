@@ -12,9 +12,13 @@
 
 # Favor
 
-**Heading to the library?** A friend needs a book picked up. They pin the library, you accept on your way in, and you both know who’s handling it. When you hand it over, you earn a help point.
+A project by [@trinetrayelukuru](https://github.com/trinetrayelukuru)
 
-Favor is a mobile web app for sharing errands with groups. **Posting a pin and sharing your live location are separate choices.** Your group can see where to pick up the book without seeing where you are.
+I started Favor for my campus, VIT Vellore. **If a friend is already heading to the library, why should we both make the trip?**
+
+With Favor, I can pin a book pickup at the library and share it with my group. A friend nearby can accept it, check the handover details and earn a help point when we meet. The same idea works for parcels, groceries and documents anywhere in the world.
+
+**Sharing a pin is separate from sharing your live location.** Your group can see where to pick up the book without seeing where you are.
 
 <p align="center">
   <a href="docs/images/welcome.png"><img src="docs/images/welcome.png" alt="Favor sign-in and Explore demo choices" width="30%"></a> &nbsp;
@@ -78,6 +82,10 @@ A person who shares several groups with you can see you through **any** group yo
 
 In **Settings → Notifications**, choose favor requests and proximity alerts separately. Set a radius from **100 m to 2 km**. Proximity checks can run without sharing your position. Use the bell for recent activity. Device alerts need browser permission. **Keep Favor open** for updates. There is no closed-app push or continuous background tracking.
 
+### Map privacy
+
+The map provider receives the area you view. **Search worldwide** sends your query to Photon. Opening walking directions sends the destination to Google Maps. Place coverage varies by area. If tiles are unavailable, Favor shows a labeled coordinate grid. [More about map data and privacy](docs/guide.md#maps-and-privacy)
+
 ### On Android
 
 Open the [HTTPS app](https://small-mouse-b9e3.yelkurutrinetra.workers.dev/) in Chrome. Choose **Profile → Add to home screen** or use Chrome’s menu. Pick **Install** if offered. Some browsers create a shortcut. A laptop’s loopback address only works on that laptop.
@@ -104,7 +112,7 @@ Open [127.0.0.1:8000](http://127.0.0.1:8000/). The server opens the demo directl
 | [backend/](backend/) | Cloudflare Worker, Google sign-in, group and location APIs, D1 migrations and [setup instructions](backend/README.md) |
 | [tests/](tests/) | [Unit tests](tests/unit/), [browser workflows](tests/browser/) and [backend fixtures and integration tests](tests/backend/) |
 | [scripts/](scripts/) | Preview server, public asset list, icon generator and package builders |
-| [docs/](docs/) | [Developer guide](docs/guide.md), [React Bits credits](docs/react-bits.md) and [screenshots](docs/images/) |
+| [docs/](docs/) | [Developer guide](docs/guide.md) and [screenshots](docs/images/) |
 
 The [asset manifest](scripts/public-files.json) maps organized source folders to the app’s existing URLs. Keep credentials, local Wrangler state, generated archives and test captures out of commits.
 
@@ -121,11 +129,3 @@ node tests/backend/social-test.mjs
 ```
 
 The [browser test guide](docs/guide.md#isolated-verification) covers simulated phones, touch, rotation, keyboard use, reduced motion and the connected workflows. Physical Android, screen reader and real GPS testing remain separate checks.
-
-## Data and credits
-
-Worldwide places depend on local mapping coverage. Tile requests disclose the viewed area to the map provider. **Search worldwide** sends the submitted text to Photon. External directions send the destination to Google Maps. With no tiles, Favor labels the coordinate grid and demo locations separately.
-
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://openmaptiles.org/) · [Photon](https://github.com/komoot/photon)
-
-The interface adapts [React Bits](https://reactbits.dev/) interactions for a static browser runtime. See the [source notes](docs/react-bits.md) and [included license](frontend/REACT-BITS-LICENSE.md).
